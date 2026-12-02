@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useState } from "react";
+import { submitToWeb3Forms } from "@/lib/web3forms";
 
 export default function ContactForm() {
   const [formData, setFormData] = useState({
@@ -75,21 +76,17 @@ export default function ContactForm() {
     setSubmitting(true);
 
     try {
-      const res = await fetch("/api/contact", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(formData),
+      await submitToWeb3Forms({
+        name: formData.name,
+        mobileNumber: formData.mobileNumber,
+        email: formData.email,
+        subject: formData.subject,
+        message: formData.message,
       });
 
-      const data = await res.json();
-
-      if (!res.ok) {
-        throw new Error(data.error || "Failed to send message.");
-      }
-
       setSubmitted(true);
-    } catch (err: any) {
-      setError(err.message || "Something went wrong.");
+    } catch (err: unknown) {
+      setError(err instanceof Error ? err.message : "Something went wrong.");
     } finally {
       setSubmitting(false);
     }

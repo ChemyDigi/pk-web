@@ -3,6 +3,7 @@
 import React, { useState } from "react";
 import Image from "next/image";
 import "@/css/contact/ContactHero.css";
+import { submitToWeb3Forms } from "@/lib/web3forms";
 
 export default function ContactHero() {
   const [formData, setFormData] = useState({
@@ -138,26 +139,19 @@ export default function ContactHero() {
     setIsSubmitting(true);
 
     try {
-      const res = await fetch("/api/contact", {
-        method: "POST",
-        headers: {
-          "Content-Type": "application/json",
-        },
-        body: JSON.stringify(formData),
+      await submitToWeb3Forms({
+        name: formData.firstName,
+        mobileNumber: formData.mobileNumber,
+        email: formData.email,
+        message: formData.message,
       });
 
-      const data = await res.json();
-
-      if (!res.ok) {
-        throw new Error(
-          data.error || "Failed to send message. Please try again."
-        );
-      }
-
       setIsSubmitted(true);
-    } catch (err: any) {
+    } catch (err: unknown) {
       setErrorMessage(
-        err.message || "An unexpected error occurred. Please try again."
+        err instanceof Error
+          ? err.message
+          : "An unexpected error occurred. Please try again."
       );
     } finally {
       setIsSubmitting(false);
