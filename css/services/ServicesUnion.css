@@ -350,22 +350,6 @@
     border-color 0.35s ease, background 0.35s ease;
 }
 
-/* Ghost step number */
-.services-union-milestone-step {
-  position: absolute;
-  right: 0.65rem;
-  top: -0.2rem;
-  font-family: var(--font-numbers);
-  font-size: 3.25rem;
-  font-weight: 700;
-  line-height: 1;
-  letter-spacing: -0.04em;
-  color: transparent;
-  -webkit-text-stroke: 1px rgba(255, 255, 255, 0.07);
-  pointer-events: none;
-  user-select: none;
-}
-
 .services-union-milestone-year {
   font-family: var(--font-numbers);
   font-size: 1.35rem;
@@ -459,11 +443,6 @@
   .services-union-milestone-card {
     height: 100%;
     padding: 0.85rem 0.8rem 0.95rem;
-  }
-
-  .services-union-milestone-step {
-    font-size: 2.6rem;
-    right: 0.45rem;
   }
 
   .services-union-milestone-year {

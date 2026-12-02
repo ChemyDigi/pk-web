@@ -4,10 +4,10 @@ import "@/css/services/ServicesUnion.css";
 
 
 const timelineNodes = [
-  { year: "2016", step: "01", title: "Partnership", text: "Strategic partnership established" },
-  { year: "2019", step: "02", title: "Affinity Channel", text: "Affinity insurance channel introduced" },
-  { year: "2019", step: "03", title: "Co-brand", text: "Co-branded initiative" },
-  { year: "Today", step: "04", title: "Ongoing", text: "Continued focus on protection, service & member value", current: true },
+  { year: "2016", title: "Partnership", text: "Strategic partnership established" },
+  { year: "2019", title: "Affinity Channel", text: "Affinity insurance channel introduced" },
+  { year: "2019", title: "Co-brand", text: "Co-branded initiative" },
+  { year: "Today", title: "Ongoing", text: "Continued focus on protection, service & member value", current: true },
 ];
 
 export default function ServicesUnion() {
@@ -108,7 +108,6 @@ export default function ServicesUnion() {
               >
                 <span className="services-union-milestone-dot" aria-hidden="true" />
                 <div className="services-union-milestone-card">
-                  <span className="services-union-milestone-step" aria-hidden="true">{node.step}</span>
                   <span className="services-union-milestone-year">{node.year}</span>
                   <span className="services-union-milestone-title">{node.title}</span>
                   <p className="services-union-milestone-text">{node.text}</p>
