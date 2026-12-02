@@ -2,11 +2,18 @@
 
 import React, { useRef, useState, useEffect } from "react";
 import Image from "next/image";
-import { initialLinkedInPosts, LinkedInPost } from "@/data/linkedinPosts";
+import { linkedInPosts, type LinkedInPost } from "@/data/linkedinPosts";
 import "@/css/home/HomeInsights.css";
 
-export default function HomeInsights() {
-  const [posts, setPosts] = useState<LinkedInPost[]>(initialLinkedInPosts);
+const MAX_TAGS = 3;
+const LONG_TEXT_CHARS = 160;
+const LONG_TEXT_LINES = 3;
+
+interface HomeInsightsProps {
+  posts?: LinkedInPost[];
+}
+
+export default function HomeInsights({ posts = linkedInPosts }: HomeInsightsProps) {
   const scrollContainerRef = useRef<HTMLDivElement>(null);
   const [canScrollLeft, setCanScrollLeft] = useState(false);
   const [canScrollRight, setCanScrollRight] = useState(true);
@@ -19,26 +26,6 @@ export default function HomeInsights() {
       setCanScrollRight(scrollLeft < scrollWidth - clientWidth - 10);
     }
   };
-
-  useEffect(() => {
-    // Optionally fetch dynamic feed from API route if configured
-    const fetchLatestPosts = async () => {
-      try {
-        const res = await fetch("/api/linkedin-posts");
-        if (res.ok) {
-          const data = await res.json();
-          if (data?.posts && Array.isArray(data.posts) && data.posts.length > 0) {
-            setPosts(data.posts);
-          }
-        }
-      } catch (err) {
-        // Fallback already preset to initialLinkedInPosts
-        console.error("Unable to load live LinkedIn posts:", err);
-      }
-    };
-
-    fetchLatestPosts();
-  }, []);
 
   useEffect(() => {
     const container = scrollContainerRef.current;
@@ -114,70 +101,32 @@ export default function HomeInsights() {
           </div>
         </div>
 
-        {/* Carousel Slider Track (8 LinkedIn Cards) */}
+        {/* Carousel Slider Track */}
         <div className="home-insights-track" ref={scrollContainerRef}>
-          {posts.map((post) => (
-            <article key={post.id} className="home-insights-card">
-              
-              {/* Card Header (LinkedIn Style) */}
-              <div className="home-insights-card-header">
-                <a
-                  href={post.postUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="home-insights-card-avatar"
-                  aria-label={`View ${post.author} on LinkedIn`}
-                >
-                  <Image
-                    src={post.authorAvatar || "/images/home/Pradeep.png"}
-                    alt={post.author}
-                    width={40}
-                    height={40}
-                    className="home-insights-avatar-img"
-                  />
-                </a>
-
-                <div className="home-insights-card-meta">
+          {posts.map((post) => {
+            const isLongText =
+              post.text.length > LONG_TEXT_CHARS || post.text.split("\n").length > LONG_TEXT_LINES;
+            return (
+            <article
+              key={post.postUrl}
+              className={`home-insights-card ${!post.image ? "home-insights-card--text-only" : ""}`}
+            >
+              {/* Card Body Text */}
+              <div className="home-insights-card-body">
+                <p className="home-insights-card-text">{post.text}</p>
+                {isLongText && (
                   <a
                     href={post.postUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="home-insights-author-name"
+                    className="home-insights-see-more"
+                    aria-label="Read the full post on LinkedIn"
                   >
-                    {post.author}
+                    …see more
                   </a>
-                  <span className="home-insights-followers">{post.followers}</span>
-                  <div className="home-insights-time-row">
-                    <span>{post.time}</span>
-                    {/* Globe Icon */}
-                    <svg className="home-insights-globe-icon" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
-                      <path d="M8 0a8 8 0 1 0 0 16A8 8 0 0 0 8 0zm6.93 7H11.9a11.7 11.7 0 0 0-1.07-4.14A6.98 6.98 0 0 1 14.93 7zm-3.9 2h3.9a6.98 6.98 0 0 1-4.1 4.14c.48-1.28.85-2.67 1.07-4.14zm-4.96 0h3.86a10.5 10.5 0 0 1-.93 4.86c-.5.1-.98.14-1.5.14s-1-.04-1.5-.14A10.5 10.5 0 0 1 6.07 9zm0-2a10.5 10.5 0 0 1 .93-4.86c.5-.1.98-.14 1.5-.14s1 .04 1.5.14A10.5 10.5 0 0 1 9.93 7H6.07zM5.17 2.86A11.7 11.7 0 0 0 4.1 7H1.07a6.98 6.98 0 0 1 4.1-4.14zM1.07 9h3.03c.22 1.47.59 2.86 1.07 4.14A6.98 6.98 0 0 1 1.07 9z" />
-                    </svg>
-                  </div>
-                </div>
-
-                {/* 3 dots link button to post */}
-                <a
-                  href={post.postUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="home-insights-more-btn"
-                  title="View original post on LinkedIn"
-                  aria-label="View original post on LinkedIn"
-                >
-                  <svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor">
-                    <circle cx="2.5" cy="8" r="1.5" />
-                    <circle cx="8" cy="8" r="1.5" />
-                    <circle cx="13.5" cy="8" r="1.5" />
-                  </svg>
-                </a>
-              </div>
-
-              {/* Card Body Text */}
-              <div className="home-insights-card-body">
-                <p className="home-insights-card-text">{post.text}</p>
+                )}
                 <div className="home-insights-card-tags">
-                  {post.tags.map((tag) => (
+                  {post.tags.slice(0, MAX_TAGS).map((tag) => (
                     <a
                       key={tag}
                       href={post.postUrl}
@@ -192,12 +141,13 @@ export default function HomeInsights() {
               </div>
 
               {/* Card Image */}
+              {post.image && (
               <a
                 href={post.postUrl}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="home-insights-card-media"
-                aria-label={`Open LinkedIn post: ${post.alt}`}
+                aria-label={`Open LinkedIn post: ${post.alt || post.text.slice(0, 60)}`}
               >
                 <Image
                   src={post.image}
@@ -206,10 +156,19 @@ export default function HomeInsights() {
                   height={600}
                   className="home-insights-post-img"
                 />
+                {post.isVideo && (
+                  <span className="home-insights-play-badge" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" fill="currentColor">
+                      <path d="M8 5.14v13.72a1 1 0 0 0 1.5.86l11-6.86a1 1 0 0 0 0-1.72l-11-6.86A1 1 0 0 0 8 5.14z" />
+                    </svg>
+                  </span>
+                )}
               </a>
+              )}
 
             </article>
-          ))}
+            );
+          })}
         </div>
 
       </div>
