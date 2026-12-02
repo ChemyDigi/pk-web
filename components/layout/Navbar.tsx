@@ -163,7 +163,7 @@ export default function Navbar() {
 
       {/* Mobile Menu Dropdown */}
       {isMobileMenuOpen && (
-        <div className="mt-2 w-full max-w-6xl bg-[#262628]/95 backdrop-blur-md border border-white/10 rounded-2xl p-5 shadow-2xl flex flex-col gap-3 md:hidden pointer-events-auto">
+        <div className="mt-2 w-full max-w-6xl bg-[#262628]/95 backdrop-blur-md border border-white/10 rounded-2xl p-5 shadow-2xl flex flex-col items-center text-center gap-3 md:hidden pointer-events-auto">
           {navLinks.map((link) => {
             const isActive =
               link.href === "/"
@@ -172,23 +172,23 @@ export default function Navbar() {
 
             if (link.dropdown) {
               return (
-                <div key={link.name} className="flex flex-col">
+                <div key={link.name} className="flex flex-col items-center w-full">
                   {/* Non-clickable Affinity Tab in Mobile */}
                   <span
-                    className={`text-sm tracking-wider uppercase py-1.5 cursor-default select-none ${
+                    className={`text-sm tracking-wider uppercase py-1.5 cursor-default select-none text-center ${
                       isActive ? "text-white font-bold" : "text-neutral-300"
                     }`}
                   >
                     {link.name}
                   </span>
 
-                  <div className="pl-4 mt-1 border-l border-white/10 flex flex-col gap-1.5">
+                  <div className="mt-1 flex flex-col items-center gap-1.5 w-full">
                     {link.dropdown.map((subItem) => (
                       <Link
                         key={subItem.name}
                         href={subItem.href}
                         onClick={() => setIsMobileMenuOpen(false)}
-                        className={`text-xs tracking-wide py-1 transition-colors ${
+                        className={`text-xs tracking-wide py-1 transition-colors text-center ${
                           pathname === subItem.href
                             ? "text-white font-semibold"
                             : "text-neutral-300 hover:text-white"
@@ -203,11 +203,11 @@ export default function Navbar() {
             }
 
             return (
-              <div key={link.name} className="flex flex-col">
+              <div key={link.name} className="flex flex-col items-center w-full">
                 <Link
                   href={link.href}
                   onClick={() => setIsMobileMenuOpen(false)}
-                  className={`text-sm tracking-wider uppercase py-1.5 transition-colors flex items-center justify-between ${
+                  className={`text-sm tracking-wider uppercase py-1.5 transition-colors flex items-center justify-center w-full text-center ${
                     isActive ? "text-white font-bold" : "text-neutral-300 hover:text-white"
                   }`}
                 >
