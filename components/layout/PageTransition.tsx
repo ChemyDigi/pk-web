@@ -139,8 +139,6 @@ export default function PageTransition() {
       aria-hidden="true"
     >
       <div className="page-transition-content">
-        <div className="page-transition-glow" />
-
         <div className="page-transition-logo-wrap">
           <Image
             src="/images/header/Pradeep-Liyanage-Logo-2.png"
