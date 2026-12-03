@@ -76,7 +76,7 @@ export default function AboutStory() {
           {/* Box 3 (Right - With Image) */}
           <div className="about-story-box about-story-box-3">
             <Image
-              src="/images/about/about-story-right.jpg"
+              src="/images/about/about-right.png"
               alt="Pradeep Liyanage - Team Leadership and Strategic Advisory Meeting"
               fill
               sizes="(min-width: 1024px) 33vw, (min-width: 640px) 33vw, 33vw"
