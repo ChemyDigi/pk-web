@@ -9,7 +9,7 @@ const stats = [
   { value: "2", label: "MDRT" },
   { value: "14+", label: "Experience" },
   { value: "1000+", label: "Clients" },
-  { value: "500+", label: "Consultations" },
+  { value: "4800+", label: "Consultations" },
 ];
 
 export default function HomeHero() {

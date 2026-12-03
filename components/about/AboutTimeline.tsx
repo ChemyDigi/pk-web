@@ -15,7 +15,7 @@ const milestones: Milestone[] = [
     title: "Beginning the Journey",
     description: (
       <>
-        Began my professional journey at Union Assurance as a Life Insurance Advisor, focusing on helping individuals and families secure their financial futures. This marked the foundation of my career in financial services and customer relationship management.
+        Began my professional journey at Union Assurance as a Life Insurance Advisor, focusing on helping individuals and families secure their financial futures. This marked the foundation of my career in financial services and customer relationship management. In March 2012, achieved 1st place in the City Region as a Brilliant Starter.
       </>
     ),
   },
@@ -27,7 +27,9 @@ const milestones: Milestone[] = [
         Participated in the Union Assurance Annual Awards for the first time
         and received the Merit Award. This marked my first professional
         recognition and an important milestone in my journey in the
-        insurance industry.
+        insurance industry. Also participated in the MDRT Experience
+        Conference, gaining valuable international exposure and industry
+        insights.
       </>
     ),
   },
@@ -68,7 +70,7 @@ const milestones: Milestone[] = [
     title: "Stepping into Leadership",
     description: (
       <>
-        Advanced into the role of Senior Agency Development Manager, marking my transition towards leadership and agency development. This year also included participation in the 9th Marketing & Sales Forum of the Insurance Association of Sri Lanka.
+        Advanced into the role of Senior Agency Development Manager, marking my transition towards leadership and agency development. This year also included participation in the 9th National Forum for Life Insurance Advisors (<strong>NAFLIA</strong>) of the Insurance Association of Sri Lanka.
       </>
     ),
   },
@@ -126,7 +128,7 @@ const milestones: Milestone[] = [
     title: "MDRT Qualification & Leadership Excellence",
     description: (
       <>
-        Achieved my first Million Dollar Round Table (MDRT) qualification, marking a major milestone in my financial services career. Also received the Platinum Award, Best Capacity Builder recognition, and 1st Runner-Up for Best Leader Unit at the Union Assurance Annual Awards 2025.
+        Achieved my first Million Dollar Round Table (MDRT) qualification, marking a major milestone in my financial services career. Also received the Platinum Award, was named the Best Capacity Builder Winner in the Associate Regional Sales Manager category, and earned 1st Runner-Up for Best Leader Unit at the Union Assurance Annual Awards 2025.
       </>
     ),
   },
@@ -135,7 +137,7 @@ const milestones: Milestone[] = [
     title: "Regional Sales Manager & Continued Excellence",
     description: (
       <>
-        Stepped into the role of Regional Sales Manager in January 2026, marking a significant career milestone. Achieved my second consecutive MDRT qualification and received national recognition through the SLIM National Sales Awards Bronze Award, alongside 2nd Runner-Up recognition at the Union Assurance Leader Conference 2026.
+        Stepped into the role of Regional Sales Manager in January 2026, marking a significant career milestone. Achieved my second consecutive MDRT qualification and received national recognition through the SLIM National Sales Awards Bronze Award, alongside 2nd Runner-Up recognition at the Union Assurance Leader Conference 2026. Additionally, participated in the inaugural MDRT Day in Sri Lanka, marking a historic first for the country.
       </>
     ),
   },
