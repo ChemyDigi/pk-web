@@ -128,7 +128,7 @@ const milestones: Milestone[] = [
     title: "MDRT Qualification & Leadership Excellence",
     description: (
       <>
-        Achieved my first Million Dollar Round Table (MDRT) qualification, marking a major milestone in my financial services career. Also received the Platinum Award, was named the Best Capacity Builder Winner in the Associate Regional Sales Manager category, and earned 1st Runner-Up for Best Leader Unit at the Union Assurance Annual Awards 2025.
+        Achieved my first Million Dollar Round Table (MDRT) qualification, marking a major milestone in my financial services career. Also received the Platinum Award, was named the Best Capacity Builder Winner in the Associate Regional Sales Manager category, and earned 1st Runner-Up for Best Leader Unit at the Union Assurance Annual Awards 2025, as well as the 17th National Forum for Life Insurance Advisors (NAFLIA) 2026.
       </>
     ),
   },
