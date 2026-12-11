@@ -45,6 +45,36 @@ const awards: AwardItem[] = [
     image: "/images/about/Awards 3.png",
     alt: "1st Runner-Up Best ARSM Unit Award - Pradeep Liyanage",
   },
+  {
+    id: "slim-national-sales-2026",
+    giantLine1: "SLIM Awards 2026",
+    giantLine2: "Bronze Award",
+    title: "Bronze Award – Sales Supervisors (Life Insurance) | SLIM National Sales Awards 2026",
+    description:
+      "Honoured with the Bronze Award in the Sales Supervisor Category under Life Insurance at the SLIM National Sales Awards Silver Jubilee 2026, reflecting national recognition for sales excellence, leadership, and outstanding performance.",
+    image: "/images/about/National Sales Awards Trophy.png",
+    alt: "Bronze Award - SLIM National Sales Awards 2026 - Pradeep Liyanage",
+  },
+  {
+    id: "leader-conference-2026",
+    giantLine1: "Leader Conference",
+    giantLine2: "2nd Runner-Up",
+    title: "2nd Runner-Up – Highest ANBP Producer 1H | Union Assurance Leader Conference 2026",
+    description:
+      "Recognised as 2nd Runner-Up for Highest ANBP Producer (1H) in the Regional Sales Manager Category at the Union Assurance Leader Conference 2026, representing the Borella Region with exceptional leadership and production results.",
+    image: "/images/about/Clear acrylic trophy with base.png",
+    alt: "2nd Runner-Up Highest ANBP Producer 1H - Leader Conference 2026 - Pradeep Liyanage",
+  },
+  {
+    id: "best-development-officer-2019",
+    giantLine1: "Annual Awards 2019",
+    giantLine2: "1st Runner-Up",
+    title: "1st Runner-Up – Best Development Officer | Union Assurance Annual Awards 2019",
+    description:
+      "Awarded 1st Runner-Up for Best Development Officer representing City 3 Branch at the Union Assurance Annual Awards 2019, recognising sustained excellence in business growth, client trust, and agency development.",
+    image: "/images/about/Isolated acrylic award trophy.png",
+    alt: "1st Runner-Up Best Development Officer - Union Assurance Annual Awards 2019 - Pradeep Liyanage",
+  },
 ];
 
 export default function AboutAwards() {
@@ -100,8 +130,6 @@ export default function AboutAwards() {
     }
     setTouchStartX(null);
   };
-
-  const currentAward = awards[activeIndex];
 
   return (
     <section className="about-awards-section" id="awards">

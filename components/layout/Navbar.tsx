@@ -54,7 +54,7 @@ export default function Navbar() {
           {navLinks.map((link) => {
             const isActive =
               link.href === "/"
-                ? pathname === "/" || pathname === "/home"
+                ? pathname === "/"
                 : pathname === link.href || (link.href === "/achievements" && pathname === "/gallery");
 
             if (link.dropdown) {
@@ -167,7 +167,7 @@ export default function Navbar() {
           {navLinks.map((link) => {
             const isActive =
               link.href === "/"
-                ? pathname === "/" || pathname === "/home"
+                ? pathname === "/"
                 : pathname === link.href || (link.href === "/achievements" && pathname === "/gallery");
 
             if (link.dropdown) {
