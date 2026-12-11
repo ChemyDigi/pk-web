@@ -236,7 +236,7 @@ export default function AboutAwards() {
             })}
           </div>
 
-          {/* Interactive Navigation Controls: Prev, Dots, Next */}
+          {/* Interactive Navigation Controls: Prev & Next Arrows */}
           <div className="about-awards-nav">
             <button
               type="button"
@@ -257,21 +257,6 @@ export default function AboutAwards() {
                 <path d="M19 12H5M12 19l-7-7 7-7" />
               </svg>
             </button>
-
-            {/* Pagination Indicator Dots */}
-            <div className="about-awards-pagination" role="tablist" aria-label="Award selection">
-              {awards.map((award, idx) => (
-                <button
-                  key={award.id}
-                  type="button"
-                  onClick={() => setActiveIndex(idx)}
-                  className={`about-awards-dot ${idx === activeIndex ? "is-active" : ""}`}
-                  aria-label={`View ${award.title}`}
-                  aria-selected={idx === activeIndex}
-                  role="tab"
-                />
-              ))}
-            </div>
 
             <button
               type="button"
